@@ -1,0 +1,44 @@
+{
+	"name": "lyre-leads-mcp",
+	"version": "1.0.0",
+	"description": "Lyre Leads MCP server over stdio: local businesses from Google Maps, read from their own websites, with verified emails. Hands every call to https://lyreleads.com/mcp.",
+	"license": "MIT",
+	"type": "module",
+	"bin": {
+		"lyre-leads-mcp": "index.js"
+	},
+	"main": "index.js",
+	"files": [
+		"index.js",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"start": "node index.js",
+		"test": "node test.js"
+	},
+	"keywords": [
+		"mcp",
+		"model context protocol",
+		"lyre leads",
+		"google maps",
+		"lead generation",
+		"local business leads"
+	],
+	"author": {
+		"name": "Lyre Leads",
+		"email": "support@lyreleads.com",
+		"url": "https://lyreleads.com"
+	},
+	"homepage": "https://lyreleads.com/for-agents",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/sorenslindbo/lyre-leads-mcp.git"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "1.32.2"
+	}
+}
