@@ -1,0 +1,30 @@
+name: CI
+
+# The bridge against the live server (https://lyreleads.com/mcp), as an MCP client starts it:
+# the tools are listed, a free tool answers, an account tool without a key says how to get one.
+# Weekly as well, so a change on the hosted server that breaks the bridge shows up here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
